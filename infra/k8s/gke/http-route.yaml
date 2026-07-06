@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kind-herschel-e6025d8179-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-northeast-1-backstractelb-0ea326-coll-24d9f421c5614fe0b17f2b04c904089c
+      backendRefs:
+        - name: kind-herschel-e6025d8179-srv
+          port: 80

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kind-herschel-e6025d8179-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: kind-herschel-e6025d8179
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
